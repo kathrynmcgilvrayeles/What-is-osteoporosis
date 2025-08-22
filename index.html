@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Osteoporosis Risk Factors Accordion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Using the new brand colors */
+        .brand-header-bg { background-color: #e0e8f0; } /* Soft, muted blue-grey */
+        .brand-icon-color { color: #6fa8a8; } /* Calming teal for icons */
+        
+        .accordion-button::after {
+            content: '\002B'; /* Plus sign */
+            transition: transform 0.3s ease;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #6fa8a8; /* Calming teal */
+        }
+        .accordion-button.active::after {
+            content: "\2212"; /* Minus sign */
+            transform: rotate(180deg);
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-2xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
+        <!-- Header -->
+        <div class="brand-header-bg text-gray-800 p-6 text-center">
+            <h1 class="text-2xl md:text-3xl font-bold">Osteoporosis: Know Your Risk</h1>
+            <p class="mt-2 text-gray-600">While it can affect anyone, your risk increases with age. It's particularly common in women after menopause due to a drop in oestrogen levels.</p>
+        </div>
+
+        <!-- Accordion Items -->
+        <div id="accordion-container" class="divide-y divide-gray-200">
+            <!-- Item 1 -->
+            <div class="accordion-item">
+                <button class="accordion-button w-full flex justify-between items-center text-left p-5 text-lg font-semibold text-gray-800 hover:bg-gray-50 focus:outline-none">
+                    A family history of the condition.
+                </button>
+                <div class="accordion-content bg-gray-50 px-5">
+                    <p class="py-4 text-gray-600">If osteoporosis runs in your family, you may have a higher genetic predisposition to the condition. It's important to be aware of your family's health history.</p>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="accordion-item">
+                <button class="accordion-button w-full flex justify-between items-center text-left p-5 text-lg font-semibold text-gray-800 hover:bg-gray-50 focus:outline-none">
+                    A small, thin body frame.
+                </button>
+                <div class="accordion-content bg-gray-50 px-5">
+                    <p class="py-4 text-gray-600">Individuals with smaller, thinner bones have less bone mass to draw from as they age, which can increase their risk of developing osteoporosis.</p>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="accordion-item">
+                <button class="accordion-button w-full flex justify-between items-center text-left p-5 text-lg font-semibold text-gray-800 hover:bg-gray-50 focus:outline-none">
+                    Low intake of calcium and vitamin D.
+                </button>
+                <div class="accordion-content bg-gray-50 px-5">
+                    <p class="py-4 text-gray-600">Calcium is a crucial building block for bones, and Vitamin D helps your body absorb it. A long-term deficiency in either can significantly weaken your bones.</p>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="accordion-item">
+                <button class="accordion-button w-full flex justify-between items-center text-left p-5 text-lg font-semibold text-gray-800 hover:bg-gray-50 focus:outline-none">
+                    Lifestyle factors.
+                </button>
+                <div class="accordion-content bg-gray-50 px-5">
+                    <p class="py-4 text-gray-600">A sedentary lifestyle, smoking, and excessive alcohol consumption can all negatively impact bone health. Weight-bearing exercises are particularly important for maintaining bone density.</p>
+                </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="accordion-item">
+                <button class="accordion-button w-full flex justify-between items-center text-left p-5 text-lg font-semibold text-gray-800 hover:bg-gray-50 focus:outline-none">
+                    Certain medications or medical conditions.
+                </button>
+                <div class="accordion-content bg-gray-50 px-5">
+                    <p class="py-4 text-gray-600">Some long-term medications (like corticosteroids) and certain medical conditions can accelerate bone loss. It's important to discuss these risks with your healthcare provider.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const accordionContainer = document.getElementById('accordion-container');
+
+            // Event delegation for better performance
+            accordionContainer.addEventListener('click', function(event) {
+                const button = event.target.closest('.accordion-button');
+                if (!button) return; // Exit if click was not on a button
+
+                // Toggle active class on the button
+                button.classList.toggle('active');
+
+                const content = button.nextElementSibling;
+
+                // Expand or collapse the content
+                if (button.classList.contains('active')) {
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                } else {
+                    content.style.maxHeight = '0';
+                }
+
+                // Optional: Close other accordions
+                const allButtons = accordionContainer.querySelectorAll('.accordion-button');
+                allButtons.forEach(otherButton => {
+                    if (otherButton !== button && otherButton.classList.contains('active')) {
+                        otherButton.classList.remove('active');
+                        otherButton.nextElementSibling.style.maxHeight = '0';
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
